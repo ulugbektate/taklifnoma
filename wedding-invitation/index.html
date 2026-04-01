@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>To'y Taklifnomasi | Свадебное Приглашение</title>
+    <meta name="description" content="Jasur & Madina — Nikoh to'yi taklifnomasi. 15 Iyun, 2026.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&family=Cinzel:wght@400;500;600;700;800;900&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400;1,500&family=Inter:wght@300;400;500;600&family=Montserrat:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <!-- Premium paper texture overlay -->
+    <div class="paper-texture"></div>
+
+    <!-- Subtle particles -->
+    <canvas id="particleCanvas" class="particle-canvas"></canvas>
+
+    <!-- ═══════════ INTRO SCREEN (Envelope & Music Prompt) ═══════════ -->
+    <section class="intro-screen" id="introScreen">
+        <div class="intro-bg">
+            <img src="couple-bg.png" alt="" class="intro-bg-img">
+            <div class="intro-overlay"></div>
+        </div>
+
+        <div class="intro-topbar">
+            <div class="lang-switch">
+                <button class="lang-btn active" data-lang="uz">UZ</button>
+                <button class="lang-btn" data-lang="ru">RU</button>
+            </div>
+        </div>
+
+        <div class="envelope-container" id="envelopeContainer">
+            <!-- Music Prompt Overlay -->
+            <div class="music-prompt" id="musicPrompt">
+                <h2 data-uz="Musiqa bilan ochishni xohlaysizmi?" data-ru="Хотите открыть с музыкой?">Musiqa bilan ochishni xohlaysizmi?</h2>
+                <div class="prompt-btns">
+                    <button class="prompt-btn btn-yes" id="btnMusicYes">
+                        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+                        <span data-uz="Ha, albatta" data-ru="Да, конечно">Ha, albatta</span>
+                    </button>
+                    <button class="prompt-btn btn-no" id="btnMusicNo">
+                        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>
+                        <span data-uz="Ovozsiz" data-ru="Без звука">Ovozsiz</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Envelope Graphic -->
+            <div class="envelope-wrapper" id="envelopeWrapper">
+                <div class="envelope-back"></div>
+                <div class="envelope-letter" id="envelopeLetter">
+                    <h3 class="letter-names">Jasur & Madina</h3>
+                    <div class="letter-divider"></div>
+                    <p class="letter-desc" data-uz="Taklifnomani ko'rish" data-ru="Смотреть приглашение">Taklifnomani ko'rish</p>
+                </div>
+                <div class="envelope-front"></div>
+                <div class="envelope-flap" id="envelopeFlap"></div>
+            </div>
+            
+            <p class="intro-hint" id="introHint" data-uz="Tanlovingizni belgilang" data-ru="Сделайте выбор">Tanlovingizni belgilang</p>
+        </div>
+    </section>
+
+    <!-- ═══════════ MAIN CONTENT ═══════════ -->
+    <main class="invitation" id="invitation">
+
+        <!-- Sticky top bar -->
+        <div class="top-bar" id="topBar">
+            <button class="music-toggle music-toggle-inner" id="musicToggle2" aria-label="Music">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/>
+                </svg>
+            </button>
+            <div class="lang-switch lang-switch-inner">
+                <button class="lang-btn active" data-lang="uz">UZ</button>
+                <button class="lang-btn" data-lang="ru">RU</button>
+            </div>
+        </div>
+
+        <!-- §1 GREETING -->
+        <section class="s" id="sGreeting">
+            <div class="s-inner">
+                <div class="ornament-star gsap-el">✦</div>
+                <h2 class="greeting-title gsap-el" data-uz="Aziz va qadrdon insonimiz!" data-ru="Дорогой и уважаемый гость!" data-en="Dear beloved guest!">Aziz va qadrdon insonimiz!</h2>
+                <p class="greeting-text gsap-el" data-uz="Hayotimizning eng baxtli va muhim kunida sizni yonimizda ko'rishni istardik. Ikki yurak bir bo'lgan bu muborak kunda sizning ishtirokingiz bizga katta sharaf va quvonch bag'ishlaydi." data-ru="В самый счастливый и важный день нашей жизни мы хотели бы видеть вас рядом. Ваше присутствие в этот благословенный день принесёт нам большую честь и радость." data-en="On the happiest and most important day of our lives, we would love to have you by our side. Your presence on this blessed day will bring us great honor and joy.">Hayotimizning eng baxtli va muhim kunida sizni yonimizda ko'rishni istardik. Ikki yurak bir bo'lgan bu muborak kunda sizning ishtirokingiz bizga katta sharaf va quvonch bag'ishlaydi.</p>
+                <p class="greeting-accent gsap-el" data-uz="Oilalarimiz nomidan sizni to'y tantanamizga hurmat bilan taklif etamiz!" data-ru="От имени наших семей с уважением приглашаем вас на наше торжество!" data-en="On behalf of our families, we cordially invite you to our wedding celebration!">Oilalarimiz nomidan sizni to'y tantanamizga hurmat bilan taklif etamiz!</p>
+            </div>
+        </section>
+
+        <!-- §2 COUPLE NAMES -->
+        <section class="s s-couple" id="sCouple">
+            <div class="s-inner">
+                <svg class="ornament-line gsap-el" viewBox="0 0 200 12" width="160" height="12"><path d="M0 6Q50-2 100 6Q150 14 200 6" stroke="#B8A07A" stroke-width="0.8" fill="none" opacity="0.4"/><circle cx="100" cy="6" r="2" fill="#B8A07A" opacity="0.4"/></svg>
+                <p class="couple-label gsap-el" data-uz="Nikoh to'yi" data-ru="Свадебное торжество" data-en="Wedding Celebration">Nikoh to'yi</p>
+                <h1 class="couple-name gsap-name" data-uz="Jasur" data-ru="Жасур" data-en="Jasur">Jasur</h1>
+                <div class="couple-amp gsap-el">&</div>
+                <h1 class="couple-name gsap-name" data-uz="Madina" data-ru="Мадина" data-en="Madina">Madina</h1>
+                <svg class="ornament-line gsap-el" viewBox="0 0 200 12" width="160" height="12"><path d="M0 6Q50 14 100 6Q150-2 200 6" stroke="#B8A07A" stroke-width="0.8" fill="none" opacity="0.4"/><circle cx="100" cy="6" r="2" fill="#B8A07A" opacity="0.4"/></svg>
+            </div>
+        </section>
+
+        <!-- §3 DATE & CALENDAR -->
+        <section class="s" id="sDate">
+            <div class="s-inner">
+                <h3 class="s-label gsap-el" data-uz="Sana" data-ru="Дата" data-en="Date">Sana</h3>
+                <div class="calendar gsap-el">
+                    <div class="cal-head"><span data-uz="Iyun 2026" data-ru="Июнь 2026" data-en="June 2026">Iyun 2026</span></div>
+                    <div class="cal-weekdays">
+                        <span data-uz="Du" data-ru="Пн" data-en="Mo">Du</span>
+                        <span data-uz="Se" data-ru="Вт" data-en="Tu">Se</span>
+                        <span data-uz="Ch" data-ru="Ср" data-en="We">Ch</span>
+                        <span data-uz="Pa" data-ru="Чт" data-en="Th">Pa</span>
+                        <span data-uz="Ju" data-ru="Пт" data-en="Fr">Ju</span>
+                        <span data-uz="Sh" data-ru="Сб" data-en="Sa">Sh</span>
+                        <span data-uz="Ya" data-ru="Вс" data-en="Su">Ya</span>
+                    </div>
+                    <div class="cal-days">
+                        <span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span>
+                        <span>8</span><span>9</span><span>10</span><span>11</span><span>12</span><span>13</span><span>14</span>
+                        <span class="cal-hl"><em>15</em></span><span>16</span><span>17</span><span>18</span><span>19</span><span>20</span><span>21</span>
+                        <span>22</span><span>23</span><span>24</span><span>25</span><span>26</span><span>27</span><span>28</span>
+                        <span>29</span><span>30</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- §4 COUNTDOWN -->
+        <section class="s" id="sCountdown">
+            <div class="s-inner">
+                <h3 class="s-label gsap-el" data-uz="To'ygacha qolgan vaqt" data-ru="До свадьбы осталось" data-en="Countdown">To'ygacha qolgan vaqt</h3>
+                <div class="countdown gsap-el" id="countdown">
+                    <div class="cd-card"><span class="cd-num" id="cdD">00</span><span class="cd-lbl" data-uz="kun" data-ru="дней" data-en="days">kun</span></div>
+                    <div class="cd-colon">:</div>
+                    <div class="cd-card"><span class="cd-num" id="cdH">00</span><span class="cd-lbl" data-uz="soat" data-ru="часов" data-en="hrs">soat</span></div>
+                    <div class="cd-colon">:</div>
+                    <div class="cd-card"><span class="cd-num" id="cdM">00</span><span class="cd-lbl" data-uz="daqiqa" data-ru="минут" data-en="min">daqiqa</span></div>
+                    <div class="cd-colon">:</div>
+                    <div class="cd-card"><span class="cd-num" id="cdS">00</span><span class="cd-lbl" data-uz="soniya" data-ru="секунд" data-en="sec">soniya</span></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- §5 PROGRAM (2 events) -->
+        <section class="s" id="sProgram">
+            <div class="s-inner">
+                <h3 class="s-label gsap-el" data-uz="To'y dasturi" data-ru="Программа" data-en="Program">To'y dasturi</h3>
+                <div class="program">
+                    <div class="prog-card gsap-el">
+                        <div class="prog-icon">
+                            <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#B8A07A" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8h1a4 4 0 010 8h-1"/><path d="M2 8h16v9a4 4 0 01-4 4H6a4 4 0 01-4-4V8z"/><line x1="6" y1="1" x2="6" y2="4"/><line x1="10" y1="1" x2="10" y2="4"/><line x1="14" y1="1" x2="14" y2="4"/></svg>
+                        </div>
+                        <div class="prog-body">
+                            <span class="prog-time">06:00</span>
+                            <h4 data-uz="Nahorgi osh" data-ru="Утренний плов" data-en="Morning Plov">Nahorgi osh</h4>
+                            <p data-uz="An'anaviy ertalabki osh — mehmonlar bilan birga" data-ru="Традиционный утренний плов — вместе с гостями" data-en="Traditional morning plov — together with guests">An'anaviy ertalabki osh — mehmonlar bilan birga</p>
+                        </div>
+                    </div>
+                    <div class="prog-card gsap-el">
+                        <div class="prog-icon">
+                            <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#B8A07A" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+                        </div>
+                        <div class="prog-body">
+                            <span class="prog-time">13:00</span>
+                            <h4 data-uz="Bazm dasturxoni" data-ru="Праздничный банкет" data-en="Festive Banquet">Bazm dasturxoni</h4>
+                            <p data-uz="Tantanali dasturxon, musiqa va bayram shodiyonasi" data-ru="Торжественный стол, музыка и веселье" data-en="Grand feast, music and celebrations">Tantanali dasturxon, musiqa va bayram shodiyonasi</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- §6 VENUE with building graphic -->
+        <section class="s" id="sVenue">
+            <div class="s-inner">
+                <h3 class="s-label gsap-el" data-uz="To'yxona" data-ru="Место проведения" data-en="Venue">To'yxona</h3>
+                <div class="venue gsap-el">
+                    <div class="venue-graphic">
+                        <img src="venue-icon.png" alt="Rohat Palace" class="venue-building-img">
+                    </div>
+                    <h4 class="venue-name">"Rohat" ziyofat saroyi</h4>
+                    <p class="venue-addr" data-uz="Toshkent sh., Navoiy ko'chasi, 12-uy" data-ru="г. Ташкент, ул. Навои, д. 12" data-en="Tashkent, Navoiy street, 12">Toshkent sh., Navoiy ko'chasi, 12-uy</p>
+                </div>
+                <div class="map-btns gsap-el">
+                    <a href="yandexnavi://build_route_on_map?lat_to=41.311081&lon_to=69.279737" class="map-btn map-dark" id="yandexNav">
+                        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><polygon points="3 11 22 2 13 21 11 13 3 11"/></svg>
+                        <span data-uz="YANDEX NAVIGATOR" data-ru="ЯНДЕКС НАВИГАТОР" data-en="YANDEX NAVIGATOR">YANDEX NAVIGATOR</span>
+                    </a>
+                    <a href="google.navigation:q=41.311081,69.279737" class="map-btn map-outline" id="googleNav">
+                        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><polygon points="3 11 22 2 13 21 11 13 3 11"/></svg>
+                        <span data-uz="GOOGLE MAPS" data-ru="GOOGLE КАРТЫ" data-en="GOOGLE MAPS">GOOGLE MAPS</span>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- §7 TO'YONA — Premium interactive gift section -->
+        <section class="s" id="sGift">
+            <div class="s-inner">
+                <h3 class="s-label gsap-el" data-uz="To'yona" data-ru="Подарок" data-en="Gift">To'yona</h3>
+                <div class="gift gsap-el">
+                    <div class="gift-glow"></div>
+                    <div class="gift-header">
+                        <svg class="gift-icon-svg" viewBox="0 0 24 24" width="36" height="36" fill="none" stroke="#B8A07A" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 12 20 22 4 22 4 12"/><rect x="2" y="7" width="20" height="5"/><line x1="12" y1="22" x2="12" y2="7"/><path d="M12 7H7.5a2.5 2.5 0 010-5C11 2 12 7 12 7z"/><path d="M12 7h4.5a2.5 2.5 0 000-5C13 2 12 7 12 7z"/></svg>
+                    </div>
+                    <p class="gift-text" data-uz="Bizning uchun eng qimmatli sovg'a — bu sizning ishtirokingiz. Ammo agar to'yona yubormoqchi bo'lsangiz:" data-ru="Для нас самый ценный подарок — ваше присутствие. Если хотите отправить подарок:" data-en="Your presence is our greatest gift. If you wish to send a gift:">Bizning uchun eng qimmatli sovg'a — bu sizning ishtirokingiz. Ammo agar to'yona yubormoqchi bo'lsangiz:</p>
+                    <div class="card-name" data-uz="JASURBEK KARIMOV" data-ru="ЖАСУРБЕК КАРИМОВ" data-en="JASURBEK KARIMOV">JASURBEK KARIMOV</div>
+
+                    <!-- Interactive card number with tap-to-copy -->
+                    <div class="card-copy-zone" id="cardCopyZone">
+                        <div class="card-number-display">
+                            <span class="card-digit-group">8600</span>
+                            <span class="card-digit-group">1234</span>
+                            <span class="card-digit-group">5678</span>
+                            <span class="card-digit-group">9012</span>
+                        </div>
+                        <div class="card-tap-hint" id="cardHint">
+                            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+                            <span data-uz="Bosing va nusxalang" data-ru="Нажмите чтобы скопировать" data-en="Tap to copy">Bosing va nusxalang</span>
+                        </div>
+                        <div class="card-copied" id="cardCopied">
+                            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#5BA67C" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                            <span data-uz="Nusxalandi!" data-ru="Скопировано!" data-en="Copied!">Nusxalandi!</span>
+                        </div>
+                        <div class="card-ripple" id="cardRipple"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- §8 RSVP -->
+        <section class="s" id="sRsvp">
+            <div class="s-inner">
+                <h3 class="s-label gsap-el" data-uz="Ishtirokingizni tasdiqlang" data-ru="Подтвердите участие" data-en="RSVP">Ishtirokingizni tasdiqlang</h3>
+                <form class="rsvp gsap-el" id="rsvpForm">
+                    <div class="field">
+                        <input type="text" id="rName" required placeholder=" ">
+                        <label data-uz="Ismingiz" data-ru="Ваше имя" data-en="Your name">Ismingiz</label>
+                    </div>
+                    <div class="field">
+                        <input type="tel" id="rPhone" required placeholder=" ">
+                        <label data-uz="Telefon" data-ru="Телефон" data-en="Phone">Telefon</label>
+                    </div>
+                    <div class="field">
+                        <select id="rGuests">
+                            <option value="1">1</option><option value="2" selected>2</option><option value="3">3</option><option value="4">4</option><option value="5+">5+</option>
+                        </select>
+                        <label data-uz="Necha kishi" data-ru="Кол-во гостей" data-en="Guests">Necha kishi</label>
+                    </div>
+                    <div class="att-row">
+                        <button type="button" class="att active" id="attYes">
+                            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg>
+                            <span data-uz="Ha, kelamiz!" data-ru="Да, придём!" data-en="Yes, we'll come!">Ha, kelamiz!</span>
+                        </button>
+                        <button type="button" class="att" id="attNo">
+                            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                            <span data-uz="Afsuski, yo'q" data-ru="К сожалению, нет" data-en="Unfortunately, no">Afsuski, yo'q</span>
+                        </button>
+                    </div>
+                    <div class="field">
+                        <textarea id="rWish" rows="3" placeholder=" "></textarea>
+                        <label data-uz="Tabrik so'zingiz" data-ru="Поздравление" data-en="Your message">Tabrik so'zingiz</label>
+                    </div>
+                    <button type="submit" class="submit-btn" id="submitBtn">
+                        <span data-uz="Yuborish" data-ru="Отправить" data-en="Send">Yuborish</span>
+                        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                    </button>
+                </form>
+                <div class="rsvp-done" id="rsvpDone">
+                    <div class="done-icon">
+                        <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                    </div>
+                    <h4 data-uz="Rahmat!" data-ru="Спасибо!" data-en="Thank you!">Rahmat!</h4>
+                    <p data-uz="Javobingiz qabul qilindi. Sizni kutib qolamiz!" data-ru="Ваш ответ принят. Ждём вас!" data-en="Your response has been received. See you there!">Javobingiz qabul qilindi. Sizni kutib qolamiz!</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- §9 CONTACTS (at the end) -->
+        <section class="s" id="sContact">
+            <div class="s-inner">
+                <h3 class="s-label gsap-el" data-uz="Bog'lanish" data-ru="Контакты" data-en="Contact">Bog'lanish</h3>
+                <div class="contacts">
+                    <div class="contact gsap-el">
+                        <div class="contact-info">
+                            <span class="contact-role" data-uz="Kuyov tomoni" data-ru="Сторона жениха" data-en="Groom's side">Kuyov tomoni</span>
+                            <span class="contact-name" data-uz="Akbar aka" data-ru="Акбар ака" data-en="Akbar aka">Akbar aka</span>
+                        </div>
+                        <a href="tel:+998901234567" class="call-btn" aria-label="Call">
+                            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+                        </a>
+                    </div>
+                    <div class="contact gsap-el">
+                        <div class="contact-info">
+                            <span class="contact-role" data-uz="Kelin tomoni" data-ru="Сторона невесты" data-en="Bride's side">Kelin tomoni</span>
+                            <span class="contact-name" data-uz="Dilnoza opa" data-ru="Дилноза опа" data-en="Dilnoza opa">Dilnoza opa</span>
+                        </div>
+                        <a href="tel:+998901234568" class="call-btn" aria-label="Call">
+                            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- §10 FOOTER -->
+        <section class="s s-footer" id="sFooter">
+            <div class="s-inner gsap-el">
+                <div class="fq">"</div>
+                <p class="footer-quote" data-uz="Ikki yurakning bir urishi — Allohning eng go'zal ne'mati" data-ru="Биение двух сердец в унисон — прекрасный дар Всевышнего" data-en="Two hearts beating as one — the most beautiful gift from above">Ikki yurakning bir urishi — Allohning eng go'zal ne'mati</p>
+                <div class="fq closing">"</div>
+                <div class="footer-names">
+                    <span data-uz="Jasur" data-ru="Жасур" data-en="Jasur">Jasur</span>
+                    <svg class="footer-heart" viewBox="0 0 24 24" width="18" height="18" fill="#C9524A" stroke="none"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg>
+                    <span data-uz="Madina" data-ru="Мадина" data-en="Madina">Madina</span>
+                </div>
+                <div class="footer-date">15 · 06 · 2026</div>
+            </div>
+        </section>
+
+    </main>
+
+    <audio id="bgMusic" loop src="musicc.ogg"></audio>
+    <script src="script.js"></script>
+</body>
+</html>
